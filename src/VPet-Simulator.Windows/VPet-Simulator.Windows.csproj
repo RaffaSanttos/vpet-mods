@@ -1,0 +1,251 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>VPet-Simulator.Windows</AssemblyName>
+    <RootNamespace>VPet_Simulator.Windows</RootNamespace>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>..\..\mod\VPetBaseOptimizer\base_patch</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS8632;CA1416</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationConfig Remove="VPet-Simulator.Windows.dll.config" />
+    <ApplicationConfig Include="VPet-Simulator.Windows.dll.config" />
+    <ApplicationDefinition Remove="VPet_Simulator.Windows\App.xaml" />
+    <ApplicationDefinition Include="VPet_Simulator.Windows\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="VPet_Simulator.Windows.WinDesign.Gallery\LockedGalleryItemUc.xaml" />
+    <Page Remove="VPet_Simulator.Windows.WinDesign.Gallery\UnLockedGalleryItemUc.xaml" />
+    <Page Remove="VPet_Simulator.Windows\BuffViewer.xaml" />
+    <Page Remove="VPet_Simulator.Windows\DIYViewer.xaml" />
+    <Page Remove="VPet_Simulator.Windows\MainWindow.xaml" />
+    <Page Remove="VPet_Simulator.Windows\MPFriends.xaml" />
+    <Page Remove="VPet_Simulator.Windows\MPUserControl.xaml" />
+    <Page Remove="VPet_Simulator.Windows\PetHelper.xaml" />
+    <Page Remove="VPet_Simulator.Windows\TalkSelect.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winBetterBuy.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winCharacterPanel.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winConsole.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winGallery.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winGameSetting.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winInputBox.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winInventory.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winMoveArea.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winMPBetterBuy.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winMutiPlayer.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winReport.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winSaveManager.xaml" />
+    <Page Remove="VPet_Simulator.Windows\winWorkMenu.xaml" />
+    <Page Include="VPet_Simulator.Windows.WinDesign.Gallery\LockedGalleryItemUc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/gallery/lockedgalleryitemuc.xaml" />
+    <Page Include="VPet_Simulator.Windows.WinDesign.Gallery\UnLockedGalleryItemUc.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/gallery/unlockedgalleryitemuc.xaml" />
+    <Page Include="VPet_Simulator.Windows\BuffViewer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/buffviewer.xaml" />
+    <Page Include="VPet_Simulator.Windows\DIYViewer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/diyviewer.xaml" />
+    <Page Include="VPet_Simulator.Windows\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Page Include="VPet_Simulator.Windows\MPFriends.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mutiplayer/mpfriends.xaml" />
+    <Page Include="VPet_Simulator.Windows\MPUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mutiplayer/mpusercontrol.xaml" />
+    <Page Include="VPet_Simulator.Windows\PetHelper.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="pethelper.xaml" />
+    <Page Include="VPet_Simulator.Windows\TalkSelect.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/talkselect.xaml" />
+    <Page Include="VPet_Simulator.Windows\winBetterBuy.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/winbetterbuy.xaml" />
+    <Page Include="VPet_Simulator.Windows\winCharacterPanel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/wincharacterpanel.xaml" />
+    <Page Include="VPet_Simulator.Windows\winConsole.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/winconsole.xaml" />
+    <Page Include="VPet_Simulator.Windows\winGallery.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/wingallery.xaml" />
+    <Page Include="VPet_Simulator.Windows\winGameSetting.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/wingamesetting.xaml" />
+    <Page Include="VPet_Simulator.Windows\winInputBox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/wininputbox.xaml" />
+    <Page Include="VPet_Simulator.Windows\winInventory.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/wininventory.xaml" />
+    <Page Include="VPet_Simulator.Windows\winMoveArea.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/winmovearea.xaml" />
+    <Page Include="VPet_Simulator.Windows\winMPBetterBuy.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mutiplayer/winmpbetterbuy.xaml" />
+    <Page Include="VPet_Simulator.Windows\winMutiPlayer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mutiplayer/winmutiplayer.xaml" />
+    <Page Include="VPet_Simulator.Windows\winReport.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/winreport.xaml" />
+    <Page Include="VPet_Simulator.Windows\winSaveManager.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/winsavemanager.xaml" />
+    <Page Include="VPet_Simulator.Windows\winWorkMenu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="windesign/winworkmenu.xaml" />
+    <Resource Remove="res\betterbuy.png" />
+    <Resource Remove="res\font\opposans-b.ttf" />
+    <Resource Remove="res\font\opposans-r.ttf" />
+    <Resource Remove="res\gallery.png" />
+    <Resource Remove="res\hash.png" />
+    <Resource Remove="res\hash0.png" />
+    <Resource Remove="res\hash1.png" />
+    <Resource Remove="res\hash2.png" />
+    <Resource Remove="res\hash3.png" />
+    <Resource Remove="res\hash4.png" />
+    <Resource Remove="res\hash5.png" />
+    <Resource Remove="res\hash6.png" />
+    <Resource Remove="res\hash7.png" />
+    <Resource Remove="res\hash8.png" />
+    <Resource Remove="res\img\error.png" />
+    <Resource Remove="res\img\rank1.png" />
+    <Resource Remove="res\img\rank2.png" />
+    <Resource Remove="res\img\rank3.png" />
+    <Resource Remove="res\img\rbgb.png" />
+    <Resource Remove="res\img\rbgt.png" />
+    <Resource Remove="res\img\r_autobuy_1.png" />
+    <Resource Remove="res\img\r_autobuy_2.png" />
+    <Resource Remove="res\img\r_autobuy_3.png" />
+    <Resource Remove="res\img\r_autobuy_4.png" />
+    <Resource Remove="res\img\r_level_1.png" />
+    <Resource Remove="res\img\r_level_2.png" />
+    <Resource Remove="res\img\r_level_3.png" />
+    <Resource Remove="res\img\r_level_4.png" />
+    <Resource Remove="res\img\r_level_5.png" />
+    <Resource Remove="res\img\r_mod_1.png" />
+    <Resource Remove="res\img\r_mod_2.png" />
+    <Resource Remove="res\img\r_mod_3.png" />
+    <Resource Remove="res\img\r_mostfood_drink.png" />
+    <Resource Remove="res\img\r_mostfood_drug.png" />
+    <Resource Remove="res\img\r_mostfood_food.png" />
+    <Resource Remove="res\img\r_mostfood_functional.png" />
+    <Resource Remove="res\img\r_mostfood_gift.png" />
+    <Resource Remove="res\img\r_mostfood_meal.png" />
+    <Resource Remove="res\img\r_mostfood_snack.png" />
+    <Resource Remove="res\img\r_singleexp_1.png" />
+    <Resource Remove="res\img\r_singleexp_2.png" />
+    <Resource Remove="res\img\r_singleexp_3.png" />
+    <Resource Remove="res\img\r_singleexp_4.png" />
+    <Resource Remove="res\img\r_singleexp_5.png" />
+    <Resource Remove="res\img\r_singlemoney_1.png" />
+    <Resource Remove="res\img\r_singlemoney_2.png" />
+    <Resource Remove="res\img\r_singlemoney_3.png" />
+    <Resource Remove="res\img\r_singlemoney_4.png" />
+    <Resource Remove="res\img\r_timelength_1.png" />
+    <Resource Remove="res\img\r_timelength_2.png" />
+    <Resource Remove="res\img\r_timelength_3.png" />
+    <Resource Remove="res\img\r_timelength_4.png" />
+    <Resource Remove="res\img\r_timelength_5.png" />
+    <Resource Remove="res\img\r_worktime_1.png" />
+    <Resource Remove="res\img\r_worktime_2.png" />
+    <Resource Remove="res\img\r_worktime_3.png" />
+    <Resource Remove="res\img\r_worktime_4.png" />
+    <Resource Remove="res\img\r_worktime_5.png" />
+    <Resource Remove="res\img\r_worktime_6.png" />
+    <Resource Remove="res\inventory.png" />
+    <Resource Remove="res\player.png" />
+    <Resource Remove="res\remixicon.ttf" />
+    <Resource Remove="res\toplogo2019.png" />
+    <Resource Remove="res\vpeticon.png" />
+    <Resource Remove="vpeticon.ico" />
+    <Resource Include="res\betterbuy.png" LogicalName="res/betterbuy.png" />
+    <Resource Include="res\font\opposans-b.ttf" LogicalName="res/font/opposans b.ttf" />
+    <Resource Include="res\font\opposans-r.ttf" LogicalName="res/font/opposans r.ttf" />
+    <Resource Include="res\gallery.png" LogicalName="res/gallery.png" />
+    <Resource Include="res\hash.png" LogicalName="res/hash.png" />
+    <Resource Include="res\hash0.png" LogicalName="res/hash0.png" />
+    <Resource Include="res\hash1.png" LogicalName="res/hash1.png" />
+    <Resource Include="res\hash2.png" LogicalName="res/hash2.png" />
+    <Resource Include="res\hash3.png" LogicalName="res/hash3.png" />
+    <Resource Include="res\hash4.png" LogicalName="res/hash4.png" />
+    <Resource Include="res\hash5.png" LogicalName="res/hash5.png" />
+    <Resource Include="res\hash6.png" LogicalName="res/hash6.png" />
+    <Resource Include="res\hash7.png" LogicalName="res/hash7.png" />
+    <Resource Include="res\hash8.png" LogicalName="res/hash8.png" />
+    <Resource Include="res\img\error.png" LogicalName="res/img/error.png" />
+    <Resource Include="res\img\rank1.png" LogicalName="res/img/rank1.png" />
+    <Resource Include="res\img\rank2.png" LogicalName="res/img/rank2.png" />
+    <Resource Include="res\img\rank3.png" LogicalName="res/img/rank3.png" />
+    <Resource Include="res\img\rbgb.png" LogicalName="res/img/rbgb.png" />
+    <Resource Include="res\img\rbgt.png" LogicalName="res/img/rbgt.png" />
+    <Resource Include="res\img\r_autobuy_1.png" LogicalName="res/img/r_autobuy_1.png" />
+    <Resource Include="res\img\r_autobuy_2.png" LogicalName="res/img/r_autobuy_2.png" />
+    <Resource Include="res\img\r_autobuy_3.png" LogicalName="res/img/r_autobuy_3.png" />
+    <Resource Include="res\img\r_autobuy_4.png" LogicalName="res/img/r_autobuy_4.png" />
+    <Resource Include="res\img\r_level_1.png" LogicalName="res/img/r_level_1.png" />
+    <Resource Include="res\img\r_level_2.png" LogicalName="res/img/r_level_2.png" />
+    <Resource Include="res\img\r_level_3.png" LogicalName="res/img/r_level_3.png" />
+    <Resource Include="res\img\r_level_4.png" LogicalName="res/img/r_level_4.png" />
+    <Resource Include="res\img\r_level_5.png" LogicalName="res/img/r_level_5.png" />
+    <Resource Include="res\img\r_mod_1.png" LogicalName="res/img/r_mod_1.png" />
+    <Resource Include="res\img\r_mod_2.png" LogicalName="res/img/r_mod_2.png" />
+    <Resource Include="res\img\r_mod_3.png" LogicalName="res/img/r_mod_3.png" />
+    <Resource Include="res\img\r_mostfood_drink.png" LogicalName="res/img/r_mostfood_drink.png" />
+    <Resource Include="res\img\r_mostfood_drug.png" LogicalName="res/img/r_mostfood_drug.png" />
+    <Resource Include="res\img\r_mostfood_food.png" LogicalName="res/img/r_mostfood_food.png" />
+    <Resource Include="res\img\r_mostfood_functional.png" LogicalName="res/img/r_mostfood_functional.png" />
+    <Resource Include="res\img\r_mostfood_gift.png" LogicalName="res/img/r_mostfood_gift.png" />
+    <Resource Include="res\img\r_mostfood_meal.png" LogicalName="res/img/r_mostfood_meal.png" />
+    <Resource Include="res\img\r_mostfood_snack.png" LogicalName="res/img/r_mostfood_snack.png" />
+    <Resource Include="res\img\r_singleexp_1.png" LogicalName="res/img/r_singleexp_1.png" />
+    <Resource Include="res\img\r_singleexp_2.png" LogicalName="res/img/r_singleexp_2.png" />
+    <Resource Include="res\img\r_singleexp_3.png" LogicalName="res/img/r_singleexp_3.png" />
+    <Resource Include="res\img\r_singleexp_4.png" LogicalName="res/img/r_singleexp_4.png" />
+    <Resource Include="res\img\r_singleexp_5.png" LogicalName="res/img/r_singleexp_5.png" />
+    <Resource Include="res\img\r_singlemoney_1.png" LogicalName="res/img/r_singlemoney_1.png" />
+    <Resource Include="res\img\r_singlemoney_2.png" LogicalName="res/img/r_singlemoney_2.png" />
+    <Resource Include="res\img\r_singlemoney_3.png" LogicalName="res/img/r_singlemoney_3.png" />
+    <Resource Include="res\img\r_singlemoney_4.png" LogicalName="res/img/r_singlemoney_4.png" />
+    <Resource Include="res\img\r_timelength_1.png" LogicalName="res/img/r_timelength_1.png" />
+    <Resource Include="res\img\r_timelength_2.png" LogicalName="res/img/r_timelength_2.png" />
+    <Resource Include="res\img\r_timelength_3.png" LogicalName="res/img/r_timelength_3.png" />
+    <Resource Include="res\img\r_timelength_4.png" LogicalName="res/img/r_timelength_4.png" />
+    <Resource Include="res\img\r_timelength_5.png" LogicalName="res/img/r_timelength_5.png" />
+    <Resource Include="res\img\r_worktime_1.png" LogicalName="res/img/r_worktime_1.png" />
+    <Resource Include="res\img\r_worktime_2.png" LogicalName="res/img/r_worktime_2.png" />
+    <Resource Include="res\img\r_worktime_3.png" LogicalName="res/img/r_worktime_3.png" />
+    <Resource Include="res\img\r_worktime_4.png" LogicalName="res/img/r_worktime_4.png" />
+    <Resource Include="res\img\r_worktime_5.png" LogicalName="res/img/r_worktime_5.png" />
+    <Resource Include="res\img\r_worktime_6.png" LogicalName="res/img/r_worktime_6.png" />
+    <Resource Include="res\inventory.png" LogicalName="res/inventory.png" />
+    <Resource Include="res\player.png" LogicalName="res/player.png" />
+    <Resource Include="res\remixicon.ttf" LogicalName="res/remixicon.ttf" />
+    <Resource Include="res\toplogo2019.png" LogicalName="res/toplogo2019.png" />
+    <Resource Include="res\vpeticon.png" LogicalName="res/vpeticon.png" />
+    <Resource Include="vpeticon.ico" LogicalName="vpeticon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VPet-Simulator.Windows.Interface\VPet-Simulator.Windows.Interface.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\VPet-Simulator.Core\VPet-Simulator.Core.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="LinePutScript">
+      <HintPath>..\..\LinePutScript.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>..\..\Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Panuon.WPF.UI">
+      <HintPath>..\..\Panuon.WPF.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Facepunch.Steamworks.Win64">
+      <HintPath>..\..\Facepunch.Steamworks.Win64.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NAudio.Wasapi">
+      <HintPath>..\..\NAudio.Wasapi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NAudio.Core">
+      <HintPath>..\..\NAudio.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NAudio">
+      <HintPath>..\..\NAudio.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Panuon.WPF">
+      <HintPath>..\..\Panuon.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LinePutScript.Localization.WPF">
+      <HintPath>..\..\LinePutScript.Localization.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="WpfAnimatedGif">
+      <HintPath>..\..\WpfAnimatedGif.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

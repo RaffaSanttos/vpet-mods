@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Border x:Class="VPet_Simulator.Windows.BuffViewer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF" Margin="0" MaxHeight="640" KeyboardNavigation.TabNavigation="Cycle" Background="{DynamicResource DARKPrimaryText}" BorderBrush="{DynamicResource DARKPrimaryDark}" BorderThickness="1" CornerRadius="12" Padding="18,15,18,12" xmlns:windows="clr-namespace:VPet_Simulator.Windows;assembly=VPet-Simulator.Windows" Width="{ll:Dbe BuffViewerWidth_420, DefValue=420}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="BuffBorder" Color="#DCE3EB" />
+      <SolidColorBrush x:Key="BuffRowBackground" Color="#086B8198" />
+      <SolidColorBrush x:Key="BuffDebuff" Color="#CE5862" />
+      <SolidColorBrush x:Key="BuffDebuffBackground" Color="#18CE5862" />
+      <SolidColorBrush x:Key="BuffInactiveBenefit" Color="#718A9A" />
+      <SolidColorBrush x:Key="BuffInactiveBenefitBackground" Color="#0D718A9A" />
+      <SolidColorBrush x:Key="BuffInactiveDebuff" Color="#A58489" />
+      <SolidColorBrush x:Key="BuffInactiveDebuffBackground" Color="#0DA58489" />
+      <SolidColorBrush x:Key="BuffInactiveSpecial" Color="#899096" />
+      <SolidColorBrush x:Key="BuffSpecialBackground" Color="#10899096" />
+      <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{DynamicResource MainFont}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+      </Style>
+      <Style x:Key="BuffBodyText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+        <Setter Property="FontSize" Value="16" />
+      </Style>
+      <Style x:Key="BuffSecondaryText" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource BuffBodyText}">
+        <Setter Property="UIElement.Opacity" Value="0.65" />
+      </Style>
+      <Style x:Key="BuffCategory" TargetType="{x:Type RadioButton}">
+        <Setter Property="FontFamily" Value="{DynamicResource MainFont}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type RadioButton}">
+              <Border Name="Tab" Padding="7,6" CornerRadius="7" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="1">
+                <ContentPresenter TextElement.Foreground="{TemplateBinding Control.Foreground}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Tab" Property="Border.Background" Value="{StaticResource BuffRowBackground}" />
+                </Trigger>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="Tab" Value="{DynamicResource PrimaryTrans4}" Property="Border.Background" />
+                  <Setter Value="{DynamicResource DARKPrimary}" Property="Foreground" />
+                </Trigger>
+                <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                  <Setter TargetName="Tab" Value="{DynamicResource DARKPrimary}" Property="Border.BorderBrush" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="BuffRowStyle" TargetType="{x:Type Expander}">
+        <Setter Property="FontFamily" Value="{DynamicResource MainFont}" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Expander}">
+              <Border BorderThickness="1" CornerRadius="9" Background="{StaticResource BuffRowBackground}" BorderBrush="{StaticResource BuffBorder}">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3" />
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <Border Background="{TemplateBinding Control.BorderBrush}" CornerRadius="8,0,0,8" Margin="0,6" />
+                  <StackPanel Grid.Column="1">
+                    <ToggleButton Content="{TemplateBinding HeaderedContentControl.Header}" Padding="11,10" HorizontalContentAlignment="Stretch" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                      <Control.Template>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                          <Border Name="HitArea" Padding="{TemplateBinding Control.Padding}" Background="#00FFFFFF" BorderBrush="#00FFFFFF" BorderThickness="1" CornerRadius="8">
+                            <ContentPresenter />
+                          </Border>
+                          <ControlTemplate.Triggers>
+                            <Trigger Property="UIElement.IsMouseOver" Value="True">
+                              <Setter TargetName="HitArea" Property="Border.Background" Value="{StaticResource BuffRowBackground}" />
+                            </Trigger>
+                            <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                              <Setter TargetName="HitArea" Value="{DynamicResource DARKPrimary}" Property="Border.BorderBrush" />
+                            </Trigger>
+                          </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                      </Control.Template>
+                    </ToggleButton>
+                    <ContentPresenter Name="Details" ContentSource="Content" Margin="51,0,14,12" Visibility="Collapsed" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="Expander.IsExpanded" Value="True">
+                  <Setter TargetName="Details" Property="Visibility" Value="Visible" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <DataTemplate x:Key="BuffRow">
+        <Expander Style="{StaticResource BuffRowStyle}">
+          <HeaderedContentControl.Header>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="38" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Border Width="30" Height="30" CornerRadius="8" Grid.RowSpan="3" VerticalAlignment="Top" HorizontalAlignment="Left" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=Expander}}">
+                <TextBlock FontFamily="{DynamicResource RemixIcon}" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Icon}" Foreground="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=Expander}}" />
+              </Border>
+              <TextBlock Name="NameText" Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Margin="0,0,10,0" />
+              <Border Grid.Column="2" CornerRadius="5" Padding="7,2" HorizontalAlignment="Right" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=Expander}}">
+                <TextBlock Name="TypeText" Style="{StaticResource BuffBodyText}" Foreground="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=Expander}}" />
+              </Border>
+              <TextBlock Name="SummaryText" Grid.Column="1" Grid.Row="1" Margin="0,5,10,0" TextTrimming="CharacterEllipsis" Style="{StaticResource BuffSecondaryText}" />
+              <TextBlock Name="DurationText" Grid.Column="2" Grid.Row="1" Margin="0,5,0,0" HorizontalAlignment="Right" Style="{StaticResource BuffSecondaryText}" />
+              <TextBlock Name="SourceText" Grid.Column="1" Grid.Row="2" TextTrimming="CharacterEllipsis" Margin="0,4,10,0" Style="{StaticResource BuffSecondaryText}" />
+              <TextBlock Name="InactiveText" Grid.Column="2" Grid.Row="2" Margin="0,4,0,0" HorizontalAlignment="Right" Style="{StaticResource BuffSecondaryText}" Text="{ll:Str 当前不生效}" />
+            </Grid>
+          </HeaderedContentControl.Header>
+          <StackPanel>
+            <TextBlock Name="DescriptionText" TextWrapping="Wrap" Margin="0,0,0,7" Style="{StaticResource BuffBodyText}" />
+            <TextBlock Name="ActivityText" TextWrapping="Wrap" Style="{StaticResource BuffSecondaryText}" />
+            <TextBlock Name="ValuesText" TextWrapping="Wrap" Margin="0,7,0,0" Style="{StaticResource BuffBodyText}" />
+          </StackPanel>
+        </Expander>
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition />
+    </Grid.RowDefinitions>
+    <Grid Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="{ll:Str 生活状态}" />
+      <TextBlock Name="CurrentActivityText" Grid.Column="1" Margin="16,0,10,0" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource BuffSecondaryText}" />
+      <Button Grid.Column="2" Content="×" Width="28" Height="28" Padding="0" FontFamily="{DynamicResource MainFont}" FontSize="26" Foreground="{DynamicResource PrimaryText}" ToolTip="{ll:Str 关闭}" Click="Close_Click">
+        <Control.Template>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Name="CloseArea" Background="#00FFFFFF" CornerRadius="6">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="UIElement.IsMouseOver" Value="True">
+                <Setter TargetName="CloseArea" Value="{StaticResource BuffRowBackground}" Property="Border.Background" />
+              </Trigger>
+              <Trigger Property="UIElement.IsKeyboardFocused" Value="True">
+                <Setter TargetName="CloseArea" Value="{DynamicResource PrimaryTrans4}" Property="Border.Background" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Control.Template>
+      </Button>
+    </Grid>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+      <RadioButton Name="AllTab" Tag="0" GroupName="BuffCategory" IsChecked="True" Style="{StaticResource BuffCategory}" Content="{ll:Str 全部}" Checked="Category_Checked" />
+      <RadioButton Name="BenefitTab" Tag="1" GroupName="BuffCategory" Style="{StaticResource BuffCategory}" Content="{ll:Str 增益}" Checked="Category_Checked" />
+      <RadioButton Name="DebuffTab" Tag="2" GroupName="BuffCategory" Style="{StaticResource BuffCategory}" Content="{ll:Str 减益}" Checked="Category_Checked" />
+      <RadioButton Name="SpecialTab" Tag="3" GroupName="BuffCategory" Style="{StaticResource BuffCategory}" Content="{ll:Str 特殊}" Checked="Category_Checked" />
+    </StackPanel>
+    <Grid Row="2" MinHeight="60">
+      <ScrollViewer Name="ListScroll" MaxHeight="480" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" pu:ScrollViewerHelper.ScrollBarThickness="8" pu:ScrollBarHelper.ThumbCornerRadius="4" pu:ScrollBarHelper.ThumbBackground="{DynamicResource DARKPrimaryTrans4}" pu:ScrollBarHelper.HoverThumbBackground="{DynamicResource DARKPrimary}">
+        <StackPanel Name="Rows" />
+      </ScrollViewer>
+      <TextBlock Name="EmptyText" Margin="0,20" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Collapsed" Style="{StaticResource BuffSecondaryText}" Text="{ll:Str 暂无 Buff}" />
+    </Grid>
+  </Grid>
+</Border>

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>VPet-Simulator.Core</AssemblyName>
+    <RootNamespace>VPet_Simulator.Core</RootNamespace>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>..\..\mod\VPetBaseOptimizer\base_patch</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS8632;CA1416</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Page Remove="display\basestyle.xaml" />
+    <Page Remove="display\theme.xaml" />
+    <Page Remove="VPet_Simulator.Core\Main.xaml" />
+    <Page Remove="VPet_Simulator.Core\MessageBar.xaml" />
+    <Page Remove="VPet_Simulator.Core\ToolBar.xaml" />
+    <Page Remove="VPet_Simulator.Core\WorkTimer.xaml" />
+    <Page Include="display\basestyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="display/basestyle.xaml" />
+    <Page Include="display\theme.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="display/theme.xaml" />
+    <Page Include="VPet_Simulator.Core\Main.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="display/main.xaml" />
+    <Page Include="VPet_Simulator.Core\MessageBar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="display/messagebar.xaml" />
+    <Page Include="VPet_Simulator.Core\ToolBar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="display/toolbar.xaml" />
+    <Page Include="VPet_Simulator.Core\WorkTimer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="display/worktimer.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Panuon.WPF">
+      <HintPath>..\..\Panuon.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Panuon.WPF.UI">
+      <HintPath>..\..\Panuon.WPF.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LinePutScript">
+      <HintPath>..\..\LinePutScript.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SkiaSharp">
+      <HintPath>..\..\SkiaSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LinePutScript.Localization.WPF">
+      <HintPath>..\..\LinePutScript.Localization.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

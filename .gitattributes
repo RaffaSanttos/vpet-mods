@@ -1,0 +1,8 @@
+* text=auto
+*.cs text eol=crlf
+*.png binary
+*.gif binary
+*.dll binary
+*.patch binary
+*.ico binary
+*.ttf binary

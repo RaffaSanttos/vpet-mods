@@ -1,0 +1,12 @@
+pet#Look Moletom Preto:|intor#Avatar customizado (Look Moletom Preto):|path#hoodie:|petname#Amor:|
+
+tag#all,girl,girlfriend:|
+
+touchhead:|px#160:|py#20:|sw#190:|sh#130:|
+touchbody:|px#165:|py#150:|sw#170:|sh#150:|
+touchraised:|happy_px#0:|happy_py#50:|happy_sw#500:|happy_sh#200:|nomal_px#0:|nomal_py#50:|nomal_sw#500:|nomal_sh#200:|poorcondition_px#0:|poorcondition_py#50:|poorcondition_sw#500:|poorcondition_sh#200:|ill_px#0:|ill_py#200:|ill_sw#500:|ill_sh#300:|
+pinch:|px#149:|py#128:|sw#56:|sh#59:|
+raisepoint:|happy_x#250:|happy_y#128:|nomal_x#250:|nomal_y#128:|poorcondition_x#250:|poorcondition_y#128:|ill_x#250:|ill_y#128:|
+
+duration:|state#10:|squat#20:|boring#20:|sleep#20:|
+side:|left#219:|right#281:|

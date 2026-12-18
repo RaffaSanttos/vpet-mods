@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Viewbox x:Class="VPet_Simulator.Core.WorkTimer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:VPet_Simulator.Core" xmlns:pu="https://opensource.panuon.com/wpf-ui" Opacity=".8" Height="180" Width="300" HorizontalAlignment="Left" VerticalAlignment="Top">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="BorderBrush" Color="#FF0290D5" />
+      <SolidColorBrush x:Key="Background" Color="#FF81d4fa" />
+      <SolidColorBrush x:Key="ButtonBackground" Color="#AA0286C6" />
+      <SolidColorBrush x:Key="ButtonBackgroundHover" Color="#FF0286C6" />
+      <SolidColorBrush x:Key="ButtonForeground" Color="#FFffffff" />
+      <SolidColorBrush x:Key="Foreground" Color="#FF0286C6" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Height="180" Width="300">
+    <Border Name="DisplayBorder" BorderThickness="4" CornerRadius="5" Background="{DynamicResource Background}" BorderBrush="{DynamicResource BorderBrush}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="2*" />
+          <RowDefinition Height="4*" />
+          <RowDefinition Height="1.5*" />
+        </Grid.RowDefinitions>
+        <Viewbox HorizontalAlignment="Right" VerticalAlignment="Center" Margin="45,0,5,0" Grid.ColumnSpan="2">
+          <TextBlock Name="tNow" Foreground="{DynamicResource Foreground}" FontSize="36" FontWeight="Bold" Text="当前已工作" />
+        </Viewbox>
+        <Viewbox Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock Name="tNumber" Text="15.0" FontSize="80" FontWeight="Bold" Foreground="{DynamicResource Foreground}" Background="{x:Null}" />
+        </Viewbox>
+        <TextBlock Name="tNumberUnit" Text="分钟" Foreground="{DynamicResource Foreground}" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,15" FontSize="36" />
+        <ProgressBar Name="PBLeft" Grid.Row="2" Grid.ColumnSpan="2" Foreground="{DynamicResource ButtonBackgroundHover}" Value="20" Background="{x:Null}" />
+        <Button Name="btnStop" Grid.Row="2" Grid.ColumnSpan="2" Foreground="{DynamicResource ButtonForeground}" Background="{DynamicResource ButtonBackground}" FontSize="24" pu:ButtonHelper.HoverBackground="{DynamicResource ButtonBackgroundHover}" Content="{ll:Str 停止工作}" Click="btnStop_Click" />
+      </Grid>
+    </Border>
+    <Button Name="btnSwitch" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="5,5,8,7" Background="{DynamicResource BorderBrush}" pu:ButtonHelper.CornerRadius="5" Margin="10,10,0,0" Click="SwitchState_Click">
+      <Path Fill="{DynamicResource ButtonForeground}" Data="M3,2.9918 C3,2.44405 3.44495,2 3.9934,2 L20.0066,2 C20.5552,2 21,2.45531 21,2.9918 L21,21.0082 C21,21.556 20.5551,22 20.0066,22 L3.9934,22 C3.44476,22 3,21.5447 3,21.0082 L3,2.9918 M19,11 L19,4 L5,4 L5,11 L19,11 M19,13 L5,13 L5,20 L19,20 L19,13 M9,6 L15,6 L15,8 L9,8 L9,6 M9,15 L15,15 L15,17 L9,17 L9,15" />
+    </Button>
+  </Grid>
+</Viewbox>

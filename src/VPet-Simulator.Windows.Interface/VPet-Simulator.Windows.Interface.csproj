@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>VPet-Simulator.Windows.Interface</AssemblyName>
+    <RootNamespace>VPet_Simulator.Windows.Interface</RootNamespace>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>..\..\mod\VPetBaseOptimizer\base_patch</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NoWarn>CS8632;CA1416</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Page Remove="resourcestyle.xaml" />
+    <Page Remove="VPet_Simulator.Windows.Interface\TalkBox.xaml" />
+    <Page Include="resourcestyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resourcestyle.xaml" />
+    <Page Include="VPet_Simulator.Windows.Interface\TalkBox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="talkbox.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VPet-Simulator.Core\VPet-Simulator.Core.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="LinePutScript">
+      <HintPath>..\..\LinePutScript.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Panuon.WPF">
+      <HintPath>..\..\Panuon.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LinePutScript.Localization.WPF">
+      <HintPath>..\..\LinePutScript.Localization.WPF.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Panuon.WPF.UI">
+      <HintPath>..\..\Panuon.WPF.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

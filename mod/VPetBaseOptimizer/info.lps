@@ -1,0 +1,7 @@
+vupmod#VPetBaseOptimizer:|author#Rafael:|gamever#11075:|ver#100:|
+intro#Pacote de Otimizacao do Motor Base do VPet (Core & Windows). Elimina travamentos de GC.Collect/com faz cache de frames CroppedBitmap/com abre o balao de fala sem atraso de A_Start e reduz latencia de clique e UI.:|
+authorid#1083351182:|
+itemid#3837403096:|
+lang#en:|VPetBaseOptimizer#VPet Base Engine Optimizer:|intro#VPet Base Engine Optimization Pack (Core & Windows). Eliminates GC.Collect stutters, caches CroppedBitmap frames, opens speech balloons immediately alongside A_Start, and removes UI/click latency.:|
+lang#pt-BR:|VPetBaseOptimizer#Otimizador do Motor Base VPet:|intro#Pacote de Otimização do Motor Base do VPet (Core & Windows). Elimina travamentos de GC.Collect, faz cache de frames CroppedBitmap, abre o balão de fala sem atraso de A_Start e reduz latência de clique e UI.:|
+lang#zh-Hans:|VPetBaseOptimizer#VPet 核心引擎性能优化包:|intro#VPet 基础引擎性能优化补丁 (Core & Windows)。消除 GC.Collect 卡顿，缓存 CroppedBitmap 动画帧，气泡与 A_Start 同步秒开，降低点击与 UI 延迟。:|

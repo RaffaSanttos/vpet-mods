@@ -1,0 +1,35 @@
+# Esta pasta é a instalação Steam do VPet. O repositório guarda SÓ o que é do Rafael:
+# código (src/), os mods próprios e a documentação. Tudo o mais é ignorado (lista de permissão).
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CLAUDE.md
+!/src/
+!/mod/
+
+# Mods: só os próprios (0000_core e 1001_DLC_PCat são do jogo)
+/mod/*
+!/mod/VPetGeminiCompanion/
+!/mod/VPetBaseOptimizer/
+!/mod/VPetGirlfriendMod/
+
+# ADA: dados pessoais, chave (config.json, mesmo cifrada) e saída de build ficam de fora
+/mod/VPetGeminiCompanion/config.json
+/mod/VPetGeminiCompanion/config.json.*
+/mod/VPetGeminiCompanion/memories.json
+/mod/VPetGeminiCompanion/memories.json.*
+/mod/VPetGeminiCompanion/chat_history.json
+/mod/VPetGeminiCompanion/chat_archive/
+/mod/VPetGeminiCompanion/ada/
+/mod/VPetGeminiCompanion/logs/
+/mod/VPetGeminiCompanion/quota_usage.json
+/mod/VPetGeminiCompanion/plugin/
+*.tmp
+*.old
+
+# Build
+bin/
+obj/
+.vs/
+*.user
