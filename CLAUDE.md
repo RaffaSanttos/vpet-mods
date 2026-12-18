@@ -5,7 +5,10 @@ O trabalho do Rafael aqui é um **mod/plugin próprio em C#**: `VPetGeminiCompan
 "ADA", uma companheira com IA (Google Gemini) que conversa, reage a eventos do jogo e do PC, lembra fatos e
 executa ações no computador.
 
-> **Repositório git** desde 2026-12-18: privado em `https://github.com/rafaelMillenio/vpet-mods` (branch `main`),
+> **Repositório git** desde 2026-12-18: privado na conta **pessoal** do Rafael, `https://github.com/RaffaSanttos/vpet-mods`
+> (branch `main`). ⚠️ `rafaelMillenio` é a conta **corporativa** (não usar para este projeto); o `gh` tem as duas
+> logadas — conferir com `gh auth status` e, se preciso, `gh auth switch -u RaffaSanttos` antes de `git push`.
+> Repositório
 > com a raiz na própria pasta do VPet. O `.gitignore` é uma **lista de permissão**: entra só `src/`, os mods próprios
 > (`mod/VPetGeminiCompanion`, `mod/VPetBaseOptimizer`, `mod/VPetGirlfriendMod`), `CLAUDE.md`, `README.md`.
 > Ficam de fora de propósito: o jogo, os mods oficiais, `config.json` (chave), `memories.json`, `chat_history.json`,
