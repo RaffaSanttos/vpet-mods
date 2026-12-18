@@ -7,7 +7,10 @@ executa ações no computador.
 
 > **Repositório git** desde 2026-12-18: privado na conta **pessoal** do Rafael, `https://github.com/RaffaSanttos/vpet-mods`
 > (branch `main`). ⚠️ `rafaelMillenio` é a conta **corporativa** (não usar para este projeto); o `gh` tem as duas
-> logadas — conferir com `gh auth status` e, se preciso, `gh auth switch -u RaffaSanttos` antes de `git push`.
+> logadas e a **ativa é a corporativa** (deixar assim: outros projetos de trabalho dependem dela). Este repo tem um
+> credential helper **local** (`.git/config`) que entrega ao git o token de `gh auth token -u RaffaSanttos`, então
+> `git push` já vai pela conta pessoal sem trocar a conta ativa. Para `gh repo …` neste repo, prefixar
+> `GH_TOKEN=$(gh auth token -u RaffaSanttos)`.
 > Repositório
 > com a raiz na própria pasta do VPet. O `.gitignore` é uma **lista de permissão**: entra só `src/`, os mods próprios
 > (`mod/VPetGeminiCompanion`, `mod/VPetBaseOptimizer`, `mod/VPetGirlfriendMod`), `CLAUDE.md`, `README.md`.
