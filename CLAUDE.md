@@ -5,7 +5,12 @@ O trabalho do Rafael aqui é um **mod/plugin próprio em C#**: `VPetGeminiCompan
 "ADA", uma companheira com IA (Google Gemini) que conversa, reage a eventos do jogo e do PC, lembra fatos e
 executa ações no computador.
 
-> Não é um repositório git. Não existe histórico de mudanças: este arquivo é a memória do projeto.
+> **Repositório git** desde 2026-12-18: privado em `https://github.com/rafaelMillenio/vpet-mods` (branch `main`),
+> com a raiz na própria pasta do VPet. O `.gitignore` é uma **lista de permissão**: entra só `src/`, os mods próprios
+> (`mod/VPetGeminiCompanion`, `mod/VPetBaseOptimizer`, `mod/VPetGirlfriendMod`), `CLAUDE.md`, `README.md`.
+> Ficam de fora de propósito: o jogo, os mods oficiais, `config.json` (chave), `memories.json`, `chat_history.json`,
+> `chat_archive/`, `ada/`, `logs/`, `quota_usage.json`, `plugin/` e `bin/obj`. Arquivo novo fora dessas pastas →
+> liberar no `.gitignore`. Commitar/enviar só quando o Rafael pedir. Este arquivo continua sendo a memória do projeto.
 > Responda/escreva em **português do Brasil** (código, comentários, UI e prompts do mod são em pt-BR).
 
 ---
@@ -267,5 +272,4 @@ esta chave. Com o hedge + bloqueio dos modelos sem cota, as respostas caíram pa
 - Não ler/imprimir o conteúdo de `config.json` sem mascarar `ApiKeyProtected`/`AzureSpeechKeyProtected`.
 - Nunca reintroduzir `ApiKey`/`AzureSpeechKey` como campos serializados nem a chave na URL.
 - Não editar à mão `memories.json`/`chat_history.json` com o jogo aberto (o mod sobrescreve).
-- Sugestão: `git init` em `src/VPetGeminiCompanion` (com `.gitignore` para `bin/` e `obj/`) para ter histórico.
 - Atualize este arquivo quando adicionar componentes, tools ou corrigir os itens da §6.
